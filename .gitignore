@@ -1,0 +1,41 @@
+# --- DEPENDENCIES ---
+node_modules/
+jspm_packages/
+.pnpm-debug.log*
+
+# --- BUILD & OUTPUT ---
+dist/
+build/
+*.tsbuildinfo
+
+# --- ENVIRONMENT & SECRETS ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# --- DOCKER ---
+# On ignore les dossiers de données locales de MongoDB pour ne pas polluer le dépôt
+.docker/
+# Si tu as des données de volume montées localement
+mongo_data/
+
+# --- DEBUG & LOGS ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# --- OS FILES ---
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints
+
+# --- IDE/EDITOR ---
+.vscode/
+.idea/
+*.swp
+*.swo

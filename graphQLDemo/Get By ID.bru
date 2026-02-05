@@ -1,0 +1,27 @@
+meta {
+  name: Get By ID
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: http://localhost:4000/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query {
+    bar(id: "69845f8aeac9652c4706ed70") {
+      name
+      rating
+      lat
+      long
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

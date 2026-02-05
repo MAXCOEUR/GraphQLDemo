@@ -1,0 +1,32 @@
+meta {
+  name: Créer un Bar
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: http://localhost:4000/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation {
+    addBar(
+      name: "Le Bar de la Marine",
+      address: "Vieux Port, Marseille",
+      rating: 4.8,
+      lat: 43.2965,
+      long: 5.3698
+    ) {
+      id
+      name
+      rating
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

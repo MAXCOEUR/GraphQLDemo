@@ -1,0 +1,26 @@
+meta {
+  name: Update
+  type: graphql
+  seq: 6
+}
+
+post {
+  url: http://localhost:4000/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation {
+    updateBar(id: "6984600feac9652c4706ed79", name: "test update", rating: 5.0) {
+      id
+      name
+      rating
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

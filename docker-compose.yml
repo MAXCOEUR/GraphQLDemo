@@ -1,0 +1,29 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    networks:
+      - bar-network
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: .
+    container_name: graphql_api
+    ports:
+      - "4000:4000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/bar_db
+    depends_on:
+      - mongo
+    networks:
+      - bar-network
+
+networks:
+  bar-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
